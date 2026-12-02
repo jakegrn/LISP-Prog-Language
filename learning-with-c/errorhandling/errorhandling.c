@@ -10,6 +10,23 @@
 
 static char input[2048];
 
+// we will be creating a data structure for lisp values
+
+struct {
+    int type; // either 0 (struct is a num) or 1 (struct is an error)
+    long num;
+    int err;
+} lval;
+
+// since type is of int, we create enum of possible lisp value types (0 or 1)
+enum { LVAL_NUM, LVAL_ERR };
+
+// do similarly for the many error returns we may get
+// either division by 0, operator given is invalid or num has invalid input 
+enum { DIV_BY_ZERO, INVALID_NUM, INVALID_OP };
+
+
+
 long eval_op(long x, char* op, long y)
 {
     if (strcmp(op, "+") == 0) { return x + y; } // strcmp returns 0 if they are both true
@@ -59,6 +76,14 @@ int number_of_nodes(mpc_ast_t* t) // for a tree, every parent must have at least
     return 0;
 }
 
+lval_num (long enterNum)
+{
+    lval 
+    int type = LVAL_NUM;
+    long num = num;
+    int error = 
+}
+
 int main(int argc, char** argv)
 {
     /* Create Some Parsers */
@@ -100,20 +125,7 @@ int main(int argc, char** argv)
             mpc_err_delete(r.error);
         }
 
-        // we will be creating a data structure for lisp values
-
-        struct {
-            int type; // either 0 (struct is a num) or 1 (struct is an error)
-            long num;
-            int err;
-        } lval;
-
-        // since type is of int, we create enum of possible lisp value types (0 or 1)
-        enum { LVAL_NUM, LVAL_ERR };
-
-        // do similarly for the many error returns we may get
-        // either division by 0, operator given is invalid or num has invalid input 
-        enum { DIV_BY_ZERO, INVALID_NUM, INVALID_OP };
+        
 
         mpc_ast_t* result = r.output;
 
